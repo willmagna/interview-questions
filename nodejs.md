@@ -39,6 +39,13 @@
 
 ---
 
+### Links
+
+- https://www.geeksforgeeks.org/node-js/nodejs/
+- https://www.geeksforgeeks.org/node-js/node-interview-questions-and-answers/
+
+---
+
 ## Execution Model & Event Loop
 
 ### 1. Is JavaScript single-threaded? How does Node handle concurrency then?
@@ -726,8 +733,8 @@ Another common pitfall: relative paths (`./file.txt`) are resolved relative to t
 
 ### 181. What are the four fundamental stream types in Node.js?
 
-- **Readable** — a source you read data *from* (`fs.createReadStream`, an incoming HTTP request on the server).
-- **Writable** — a destination you write data *to* (`fs.createWriteStream`, an outgoing HTTP response).
+- **Readable** — a source you read data _from_ (`fs.createReadStream`, an incoming HTTP request on the server).
+- **Writable** — a destination you write data _to_ (`fs.createWriteStream`, an outgoing HTTP response).
 - **Duplex** — both readable and writable, with independent internal read/write sides (a TCP socket — you can read and write to the same connection).
 - **Transform** — a duplex stream where the writable side's input is transformed into the readable side's output (`zlib.createGzip()` — you write raw data in, you read compressed data out).
 
@@ -751,7 +758,7 @@ pipeline(
   (err) => {
     if (err) console.error("Pipeline failed:", err);
     else console.log("Pipeline succeeded");
-  }
+  },
 );
 ```
 

@@ -13,6 +13,8 @@ A collection of technical interview Q&A for a Senior Full-Stack role, organized 
 | [`react.md`](react.md) | JSX, hooks (`useState`/`useEffect`/custom hooks), rendering & reconciliation, performance, Context, state management (Redux/Zustand), forms, routing, error boundaries, React 18/19, data fetching, testing, accessibility | 101 | 18 |
 | [`python.md`](python.md) | Core language & typing, data structures, OOP, generators/decorators/context managers, error handling, the GIL & concurrency, `asyncio`, memory management, packaging, Flask/Django/FastAPI, ORMs | 105 | 15 |
 | [`system_design.md`](system_design.md) | Scalability fundamentals, load balancing, caching, SQL vs NoSQL, replication & sharding, CAP theorem, message queues, microservices, API design, rate limiting, consistent hashing, "design X" walkthroughs | 103 | 14 |
+| [`oop_solid_design_patterns.md`](oop_solid_design_patterns.md) | OOP pillars, SOLID principles, all 23 GoF design patterns (creational/structural/behavioral) with the problem each solves and a TypeScript example, KISS/DRY/YAGNI, Object Calisthenics' 9 rules | 74 | 18 |
+| [`php.md`](php.md) | Core language & type juggling, arrays/strings, closures, OOP specifics (traits, late static binding, enums, readonly), namespaces/autoloading/Composer, modern PHP 8.x features, PDO, Laravel & Symfony, PHPUnit, security, performance | 107 | 14 |
 
 `javascript.md` and `nodejs.md` were originally one combined file, split apart since JS-the-language and Node-the-runtime are different enough to study separately — each links to the other for anything that sits on the boundary.
 

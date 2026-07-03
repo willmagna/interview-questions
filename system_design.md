@@ -35,6 +35,14 @@
 
 ---
 
+### Links
+
+- [GeeksForGeeks - System Design](https://www.geeksforgeeks.org/system-design/system-design-tutorial/)
+- [GeeksForGeeks - Microservices Design Patterns](https://www.geeksforgeeks.org/system-design/microservices-design-patterns/)
+- https://bytebytego.com/courses/system-design-interview/scale-from-zero-to-millions-of-users
+
+---
+
 ## Fundamentals & Scalability
 
 ### 1. What's the difference between vertical and horizontal scaling?
@@ -55,7 +63,7 @@
 
 ### 5. Why does system design interviewing emphasize "trade-offs" so much?
 
-Because almost no decision in distributed systems is free — every choice (consistency vs availability, normalization vs read speed, cache freshness vs cache hit rate) trades one desirable property for another. An interviewer is evaluating whether you can articulate *why* you chose an approach and what you gave up, not whether you memorized "the right answer" — there usually isn't one without more context (read/write ratio, consistency requirements, budget, team size).
+Because almost no decision in distributed systems is free — every choice (consistency vs availability, normalization vs read speed, cache freshness vs cache hit rate) trades one desirable property for another. An interviewer is evaluating whether you can articulate _why_ you chose an approach and what you gave up, not whether you memorized "the right answer" — there usually isn't one without more context (read/write ratio, consistency requirements, budget, team size).
 
 ### 6. What is a single point of failure (SPOF), and how do you eliminate one?
 
@@ -255,11 +263,11 @@ CAP only describes trade-offs **during a partition**. PACELC adds: **E**lse (whe
 
 ### 46. What's the difference between strong consistency and eventual consistency?
 
-**Strong consistency** guarantees that once a write completes, every subsequent read (from any node) sees that write immediately — simpler to reason about, but costs latency/availability (writes may need to wait for multiple nodes to agree). **Eventual consistency** guarantees only that, given no new writes, all nodes will *eventually* converge to the same value — reads can be faster and the system stays available during partitions, but a read shortly after a write might return stale data.
+**Strong consistency** guarantees that once a write completes, every subsequent read (from any node) sees that write immediately — simpler to reason about, but costs latency/availability (writes may need to wait for multiple nodes to agree). **Eventual consistency** guarantees only that, given no new writes, all nodes will _eventually_ converge to the same value — reads can be faster and the system stays available during partitions, but a read shortly after a write might return stale data.
 
 ### 47. What is a quorum, and how do quorum reads/writes work?
 
-In a system with `N` replicas, a quorum requires acknowledgment from at least `W` nodes for a write and reading from at least `R` nodes for a read. If `W + R > N`, every read is guaranteed to overlap with at least one node that has the latest write, giving strong consistency without requiring *all* `N` nodes to respond — a tunable middle ground between full consistency (`W = N`) and low-latency eventual consistency (`W = 1`).
+In a system with `N` replicas, a quorum requires acknowledgment from at least `W` nodes for a write and reading from at least `R` nodes for a read. If `W + R > N`, every read is guaranteed to overlap with at least one node that has the latest write, giving strong consistency without requiring _all_ `N` nodes to respond — a tunable middle ground between full consistency (`W = N`) and low-latency eventual consistency (`W = 1`).
 
 ### 48. Name a few common consistency patterns used in real systems.
 
@@ -271,7 +279,7 @@ A transaction that must atomically succeed or fail across multiple independent d
 
 ### 50. What is two-phase commit (2PC), and what's its main weakness?
 
-A protocol for distributed transactions: a coordinator asks all participants to **prepare** (lock resources, confirm they *can* commit) in phase one, and only if all say yes does it tell everyone to actually **commit** in phase two (otherwise, tell everyone to abort). Its main weakness is that it's a blocking protocol — if the coordinator crashes after phase one, participants are stuck holding locks indefinitely, waiting for a decision that may never come — which is why many distributed systems prefer the Saga pattern (Q66) instead for cross-service transactions.
+A protocol for distributed transactions: a coordinator asks all participants to **prepare** (lock resources, confirm they _can_ commit) in phase one, and only if all say yes does it tell everyone to actually **commit** in phase two (otherwise, tell everyone to abort). Its main weakness is that it's a blocking protocol — if the coordinator crashes after phase one, participants are stuck holding locks indefinitely, waiting for a decision that may never come — which is why many distributed systems prefer the Saga pattern (Q66) instead for cross-service transactions.
 
 ---
 
@@ -287,7 +295,7 @@ A **queue** (e.g. SQS, RabbitMQ queues) typically delivers each message to exact
 
 ### 53. What's the difference between at-least-once, at-most-once, and exactly-once delivery?
 
-**At-most-once** — a message might be lost but is never processed twice (fire-and-forget, no retry). **At-least-once** — a message is never lost, but might be processed more than once if an acknowledgment is lost after processing but before the queue records it (requires consumers to be **idempotent**). **Exactly-once** — the ideal, but genuinely difficult/expensive to guarantee end-to-end in a distributed system; most "exactly-once" systems actually provide at-least-once delivery plus deduplication to *simulate* exactly-once processing.
+**At-most-once** — a message might be lost but is never processed twice (fire-and-forget, no retry). **At-least-once** — a message is never lost, but might be processed more than once if an acknowledgment is lost after processing but before the queue records it (requires consumers to be **idempotent**). **Exactly-once** — the ideal, but genuinely difficult/expensive to guarantee end-to-end in a distributed system; most "exactly-once" systems actually provide at-least-once delivery plus deduplication to _simulate_ exactly-once processing.
 
 ### 54. What is a dead letter queue (DLQ)?
 
@@ -359,7 +367,7 @@ A saga breaks a multi-service transaction into a sequence of local transactions,
 
 ### 69. What are common API versioning strategies?
 
-**URL versioning** (`/v1/users`, `/v2/users`) — simple, explicit, easy to route, but can lead to URL sprawl. **Header versioning** (a custom `Accept` or custom header specifying the version) — keeps URLs clean, but less discoverable/harder to test casually. **Query parameter versioning** (`/users?version=2`) — simple but easy to omit accidentally, defaulting to unexpected behavior. Whichever you choose, the harder problem is usually the *deprecation policy* — how long old versions stay supported — not the syntax.
+**URL versioning** (`/v1/users`, `/v2/users`) — simple, explicit, easy to route, but can lead to URL sprawl. **Header versioning** (a custom `Accept` or custom header specifying the version) — keeps URLs clean, but less discoverable/harder to test casually. **Query parameter versioning** (`/users?version=2`) — simple but easy to omit accidentally, defaulting to unexpected behavior. Whichever you choose, the harder problem is usually the _deprecation policy_ — how long old versions stay supported — not the syntax.
 
 ### 70. Offset pagination vs cursor (keyset) pagination — what's the trade-off?
 
@@ -391,7 +399,7 @@ Requests enter a queue (the "bucket") and are processed ("leak out") at a strict
 
 ### 76. What's the difference between fixed window and sliding window rate limiting?
 
-**Fixed window** counts requests in discrete time buckets (e.g. "max 100 per calendar minute") — simple, but allows a burst of up to 2x the limit right at a window boundary (100 requests at 0:59, another 100 at 1:00, 200 in under 2 seconds). **Sliding window** counts requests in a rolling window relative to *now* (the last 60 seconds, continuously), avoiding the boundary-burst problem at the cost of slightly more state to track per client.
+**Fixed window** counts requests in discrete time buckets (e.g. "max 100 per calendar minute") — simple, but allows a burst of up to 2x the limit right at a window boundary (100 requests at 0:59, another 100 at 1:00, 200 in under 2 seconds). **Sliding window** counts requests in a rolling window relative to _now_ (the last 60 seconds, continuously), avoiding the boundary-burst problem at the cost of slightly more state to track per client.
 
 ### 77. What is exponential backoff, and why pair it with jitter?
 
@@ -532,7 +540,7 @@ These rough numbers immediately tell you whether a single database can handle th
 
 ### 103. What are a few "latency numbers every engineer should know" that are useful in these estimates?
 
-Rough orders of magnitude worth having memorized (exact numbers vary by hardware/network, but the *relative* gaps matter): an L1/L2 cache reference is nanoseconds; a main memory (RAM) reference is roughly 100 nanoseconds; reading 1 MB sequentially from memory is a few microseconds; a round trip within the same data center is roughly half a millisecond; reading 1 MB from SSD is tens of microseconds to low milliseconds; a round trip across continents (e.g. US to Europe) is on the order of 100+ milliseconds. The key takeaway interviewers look for isn't memorizing exact figures, but knowing that **memory ≪ SSD ≪ disk**, and **same-datacenter ≪ cross-region** by multiple orders of magnitude each — which is why caching and data locality matter so much.
+Rough orders of magnitude worth having memorized (exact numbers vary by hardware/network, but the _relative_ gaps matter): an L1/L2 cache reference is nanoseconds; a main memory (RAM) reference is roughly 100 nanoseconds; reading 1 MB sequentially from memory is a few microseconds; a round trip within the same data center is roughly half a millisecond; reading 1 MB from SSD is tens of microseconds to low milliseconds; a round trip across continents (e.g. US to Europe) is on the order of 100+ milliseconds. The key takeaway interviewers look for isn't memorizing exact figures, but knowing that **memory ≪ SSD ≪ disk**, and **same-datacenter ≪ cross-region** by multiple orders of magnitude each — which is why caching and data locality matter so much.
 
 ---
 
